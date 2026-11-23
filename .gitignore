@@ -1,0 +1,3 @@
+# ignore output folder and private files
+/output_a4_pages
+/__pycache__
