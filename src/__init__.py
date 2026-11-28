@@ -1,0 +1,1 @@
+"""Military records A4 splitter, OCR extractor, and review GUI package."""

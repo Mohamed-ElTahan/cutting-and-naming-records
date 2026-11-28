@@ -3,15 +3,34 @@ import sys
 import tkinter as tk
 from tkinter import messagebox
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-if BASE_DIR not in sys.path:
-    sys.path.insert(0, BASE_DIR)
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+REQUIRED_RELATIVE_PATHS = (
+    os.path.join("src", "config", "settings.py"),
+    os.path.join("src", "config", "boxes.py"),
+    os.path.join("src", "normalizers", "text_normalizer.py"),
+    os.path.join("src", "normalizers", "field_cleaners.py"),
+    os.path.join("src", "normalizers", "file_naming.py"),
+    os.path.join("src", "vision", "page_splitter.py"),
+    os.path.join("src", "vision", "crop_preprocessor.py"),
+    os.path.join("src", "vision", "box_renderer.py"),
+    os.path.join("src", "ocr", "engine.py"),
+    os.path.join("src", "ocr", "record_extractor.py"),
+    os.path.join("src", "storage", "csv_logger.py"),
+    os.path.join("src", "ui", "edit_dialog.py"),
+    os.path.join("src", "ui", "main_window.py"),
+)
 
 
 def verify_project_files() -> list[str]:
-    """Return a list of any missing module files required by the app."""
-    required_files = ["config.py", "image_tools.py", "ocr_naming.py", "gui_app.py"]
-    return [fname for fname in required_files if not os.path.exists(os.path.join(BASE_DIR, fname))]
+    """Return a list of any missing required files inside the project."""
+    return [
+        rel_path
+        for rel_path in REQUIRED_RELATIVE_PATHS
+        if not os.path.exists(os.path.join(PROJECT_ROOT, rel_path))
+    ]
 
 
 def main():
@@ -26,7 +45,7 @@ def main():
         root.destroy()
         sys.exit(1)
 
-    from gui_app import ScanSplitterApp
+    from src.ui import ScanSplitterApp
 
     ScanSplitterApp(root)
     root.mainloop()
