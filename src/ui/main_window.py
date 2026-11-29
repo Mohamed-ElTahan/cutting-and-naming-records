@@ -308,15 +308,15 @@ class ScanSplitterApp:
         self.review_index = index
         item = self.review_items[index]
 
-        source_img = (
-            item["raw_image"]
-            if self.show_raw_preview and item.get("raw_image") is not None
-            else item["image"]
+        # استخدام الصورة المصغرة الجاهزة في الرام لتوفير الذاكرة بشكل كامل
+        thumb = (
+            item.get("raw_thumb")
+            if self.show_raw_preview and item.get("raw_thumb") is not None
+            else item.get("thumb")
         )
-        thumb = source_img.copy()
-        thumb.thumbnail((310, 390), Image.Resampling.LANCZOS)
-        self._preview_photo = ImageTk.PhotoImage(thumb)
-        self.lbl_preview.config(image=self._preview_photo, text="")
+        if thumb is not None:
+            self._preview_photo = ImageTk.PhotoImage(thumb)
+            self.lbl_preview.config(image=self._preview_photo, text="")
 
         active_label = item["raw_ocr"] if self.show_raw_preview else item["detected_name"]
         self.lbl_detected_name.config(text=active_label or "—")
@@ -353,9 +353,22 @@ class ScanSplitterApp:
         self.root.after(0, lambda: self.lbl_status.config(text=text))
 
     def record_review_item(self, entry: dict):
-        stored = {**entry, "image": entry["image"].copy()}
-        if entry.get("raw_image") is not None:
-            stored["raw_image"] = entry["raw_image"].copy()
+        # حفظ صور مصغرة خفيفة جداً في الذاكرة لمنع تسريب الرام (Memory Leak)
+        def _make_thumb(img):
+            if img is None:
+                return None
+            t = img.copy()
+            t.thumbnail((310, 390), Image.Resampling.LANCZOS)
+            return t
+
+        stored = {
+            **entry,
+            "thumb": _make_thumb(entry.get("image")),
+            "raw_thumb": _make_thumb(entry.get("raw_image")),
+        }
+        # تفريغ مراجع الصور الأصلية الكبيرة من القاموس المخزن في الرام
+        stored.pop("image", None)
+        stored.pop("raw_image", None)
 
         def _update():
             self.review_items.append(stored)

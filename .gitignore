@@ -1,3 +1,33 @@
-# ignore output folder and private files
-/output_a4_pages
-/__pycache__
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# PyInstaller / Build Artifacts
+build/
+dist/
+*.spec
+
+# Application Generated Outputs
+output/
+output_a4_pages/
+*.log
+*.csv
+
+# Environments & Virtual Envs
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE & Editor Specific
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db

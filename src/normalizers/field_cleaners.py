@@ -74,16 +74,12 @@ def clean_join_date(raw_text: str | None) -> str:
     converted = normalize_digits(raw_text)
     nums = re.findall(r"\d+", converted)
     if len(nums) >= 3:
-        # تحديد الجزء المكون من 4 أرقام كسنة إن وُجد
+        # البحث عن الرقم المكون من 4 أرقام ليكون السنة
         four_digit_idx = next((i for i, n in enumerate(nums) if len(n) == 4), None)
         if four_digit_idx == 0:
             year = nums[0][:4]
             month = nums[1].zfill(2)[:2]
             day = nums[2].zfill(2)[:2]
-        elif four_digit_idx == 2:
-            day = nums[0].zfill(2)[:2]
-            month = nums[1].zfill(2)[:2]
-            year = nums[2][:4]
         else:
             day = nums[0].zfill(2)[:2]
             month = nums[1].zfill(2)[:2]

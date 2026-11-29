@@ -58,7 +58,8 @@ class RecordFieldsExtractor:
         parts: list[str] = []
         raw_parts: list[str] = []
 
-        for i in (2, 1, 0):
+        # قراءة الأجزاء من اليسار لليمين بالتسلسل الطبيعي للرقم (سنة / مركز / مسلسل)
+        for i in (0, 1, 2):
             sub_box = (x1 + i * sub_w, y1, x1 + (i + 1) * sub_w, y2)
             crop = prepare_crop_for_field(
                 page_img,
